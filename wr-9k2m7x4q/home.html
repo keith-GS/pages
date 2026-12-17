@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoodStream homepage, Midnight design reference</title><meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="A draft of a new marketing website for a private capital software company, with a review bar that switches between a homepage mock, draft messaging for every page of the site, a yellow box of numbered decisions, a competitor positioning read and a same-day launch plan. The reader can switch between three hero headlines in place. Also called a website refresh draft, messaging mock or homepage wireframe.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* plan: sticky review bar on top, five views routed on the hash; the mock is a full-width marketing page in GoodStream navy, blue and Inter */
+:root{--navy:#1A1F2E;--mid:#1D2530;--blue:#015AEB;--deep:#2F5086;--tint:#E6ECFE;--soft:#F9FAFB;--line:#D5DAE3;--ink:#1A1F2E;--ink2:#3E4858;--ok:#00A971;--warn:#D97706;--lblue:#5C9DFF;--ask:#FFF4C2;--askline:#D9B400;--sans:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 var(--sans);color:var(--ink);background:#fff}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance;letter-spacing:-.02em}a{color:var(--blue)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}.view{display:none}.view.on{display:block}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.lead{font-size:19px;color:var(--ink2)}.fine{font-size:14px;color:var(--ink2)}.note{font-size:12.5px;margin-top:8px}:root{--acc:#015AEB}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="view on" id="v-mock" data-v="2">
+<style>
+/* three design directions share one structure; data-v on #v-mock switches tokens and the hero */
+#v-mock{overflow-x:clip;--bg:#fff;--bg2:#F4F6FA;--tx:#1A1F2E;--tx2:#3E4858;--ln:#D5DAE3;--cardbg:#fff;--hero:#fff;--herotx:#1A1F2E;--herotx2:#3E4858;--acc:#015AEB;--acc2:#5C9DFF;--rad:14px;--shadow:0 18px 50px rgba(26,31,46,.16);background:var(--bg);color:var(--tx)}
+#v-mock[data-v="2"]{--hero:#1A1F2E;--herotx:#fff;--herotx2:#C9D1DE;--rad:18px;--shadow:0 30px 80px rgba(0,0,0,.45)}
+#v-mock[data-v="3"]{--hero:linear-gradient(180deg,#E6ECFE 0%,#F4F7FF 55%,#fff 100%);--rad:22px;--bg2:#EEF3FF}
+#v-mock .mnav{background:var(--hero);border-bottom:1px solid var(--ln);color:var(--herotx)}
+#v-mock[data-v="2"] .mnav{border-color:#2c3447}#v-mock[data-v="3"] .mnav{background:#E6ECFE;border-color:transparent}
+.mnav .wrap{display:flex;align-items:center;gap:26px;height:66px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px}.logo i{font-style:normal;color:var(--acc)}#v-mock[data-v="2"] .logo i{color:var(--acc2)}
+.mnav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-weight:500;font-size:15px;opacity:.85}
+.mnav .r{margin-left:auto;display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--acc);background:var(--acc);color:#fff;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--acc)}.btn.sm{padding:8px 14px}
+#v-mock[data-v="2"] .hero .btn.ghost,#v-mock[data-v="2"] .mnav .btn.ghost{color:#fff;border-color:#55617a}
+#v-mock[data-v="3"] .btn{border-radius:999px}
+@media(max-width:900px){.mnav ul,.mnav .r .ghost,.mnav .r>span:first-child{display:none}}
+.eyebrow{font-size:13.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.shot{border-radius:var(--rad);overflow:hidden;background:#fff;box-shadow:var(--shadow);border:1px solid rgba(26,31,46,.14)}
+.shot .bar{height:34px;background:#EEF1F6;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid #D5DAE3}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:#C6CCD8}
+.shot .bar span{margin-left:10px;font-size:12px;color:#5a6478;background:#fff;border-radius:6px;padding:3px 12px}
+.shot img{display:block;width:100%;height:auto}
+.fl{position:absolute;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);border:1px solid rgba(26,31,46,.14);background:#fff}.fl img{display:block;width:100%}
+</style>
+<div class="mnav"><div class="wrap">
+<div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="21.7" fill="#015AEB"/><g transform="translate(50 50) scale(1.12) translate(-44.5 -56.5)" fill="none" stroke-width="15" stroke-linecap="round"><circle cx="46" cy="42" r="20" stroke="#fff"/><path d="M66 62 C66 82 57 90 45 90 C33 90 25 82 23.5 70" stroke="#B4D0FD"/><path d="M66 23 V62" stroke="#fff"/><circle cx="46" cy="42" r="6" fill="#B4D0FD" stroke="none"/></g></svg><span>Good<i>Stream</i></span></div>
+<ul><li>Platform</li><li>Solutions</li><li>Pricing</li><li>Trust</li><li>Insights</li><li>Company</li></ul>
+<div class="r"><span>Log in</span><span class="btn sm ghost">Schedule demo</span><span class="btn sm">Sign up now</span></div>
+</div></div>
+
+<style>
+.hero{background:var(--hero);color:var(--herotx);padding:72px 0 0;overflow:hidden;position:relative}
+.hero h1{font-size:clamp(38px,5.4vw,68px);line-height:1.02;font-weight:800;margin:16px 0 18px;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--acc);display:block}
+#v-mock[data-v="2"] .hero h1 em,#v-mock[data-v="2"] .hero .eyebrow{color:var(--acc2)}
+.hero .lead{font-size:20px;color:var(--herotx2);max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 10px}
+.hero .fine{font-size:14px;color:var(--herotx2)}
+/* v1: centered, one big screen */
+#v-mock[data-v="1"] .hero .copy{text-align:center;max-width:900px;margin:0 auto}
+#v-mock[data-v="1"] .hero .lead{margin:0 auto}#v-mock[data-v="1"] .hero .cta{justify-content:center}
+#v-mock[data-v="1"] .hero{padding-top:52px}#v-mock[data-v="1"] .hero h1{font-size:clamp(36px,4.6vw,58px)}#v-mock[data-v="1"] .hero .stage{max-width:1060px;margin:36px auto -120px}
+#v-mock[data-v="1"] .hero .fl{display:none}
+/* v2: dark, split, tilted screen with floating cards */
+#v-mock[data-v="2"] .hero{padding-bottom:90px;background-image:linear-gradient(rgba(92,157,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(92,157,255,.07) 1px,transparent 1px);background-size:56px 56px;background-color:#1A1F2E}
+#v-mock[data-v="2"] .hero h1{font-size:clamp(36px,4.6vw,58px)}#v-mock[data-v="2"] .hero .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center;max-width:1280px}
+#v-mock[data-v="2"] .hero .stage{position:relative;perspective:1800px;margin-right:-140px}
+#v-mock[data-v="2"] .hero .stage .shot{transform:rotateY(-14deg) rotateX(5deg);transform-origin:left center;border-color:#3A4457}
+#v-mock[data-v="2"] .fl.a{left:-40px;bottom:-34px;width:62%}#v-mock[data-v="2"] .fl.b{right:150px;top:-30px;width:46%}
+/* v3: light blue wash, layered collage */
+#v-mock[data-v="3"] .hero .copy{text-align:center;max-width:980px;margin:0 auto}
+#v-mock[data-v="3"] .hero .lead{margin:0 auto}#v-mock[data-v="3"] .hero .cta{justify-content:center}
+#v-mock[data-v="3"] .hero{padding-top:52px}#v-mock[data-v="3"] .hero h1{font-size:clamp(38px,5.2vw,66px)}
+#v-mock[data-v="3"] .hero .stage{position:relative;max-width:1000px;margin:36px auto 0;padding-bottom:70px}
+#v-mock[data-v="3"] .fl.a{left:-90px;bottom:10px;width:58%;transform:rotate(-2deg)}#v-mock[data-v="3"] .fl.b{right:-80px;top:70px;width:44%;transform:rotate(2deg)}
+@media(max-width:980px){#v-mock[data-v="2"] .hero .wrap{grid-template-columns:1fr}#v-mock[data-v="2"] .hero .stage{margin-right:0}#v-mock .hero .stage .shot{transform:none!important}.fl{display:none}#v-mock[data-v="1"] .hero .stage{margin-bottom:-40px}}
+.tick{border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);background:var(--bg);overflow:hidden;white-space:nowrap;font-size:14.5px;font-weight:600;color:var(--tx2)}
+#v-mock[data-v="1"] .tick{padding-top:130px}
+.tick div{display:inline-block;padding:14px 0;animation:tk 48s linear infinite}
+.tick span{margin:0 22px}.tick b{color:var(--acc);font-family:var(--mono)}
+.tick span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#00A971;margin-right:10px}
+@keyframes tk{to{transform:translateX(-50%)}}
+</style>
+<section class="hero"><div class="wrap">
+<div class="copy">
+<p class="eyebrow">For venture funds, accelerators, family offices and angels</p>
+<h1>The automated operating system for private capital. <em>Your portfolio, reconciled. Then the work gets done.</em></h1>
+<p class="lead">Connect your files once. GoodStream reconciles your whole portfolio and does the recurring work, around the clock.</p>
+<div class="cta"><span class="btn">Sign up now</span><span class="btn ghost">Schedule demo</span></div>
+<p class="fine">From <span class="num">$100</span> a month. No setup fees. Founder invited by an investor? <u>Start here</u>.</p>
+</div>
+<div class="stage">
+<div class="shot"><div class="bar"><i></i><i></i><i></i><span>app.goodstream.com</span></div><img id="heroimg" src="img/scen.jpg" alt="GoodStream exit scenario screen" width="2720" height="1654"></div>
+<div class="fl a"><img id="fla" src="img/c-timeline.jpg" alt="QSBS timeline: each lot and the dates it passes three, four and five years"></div>
+<div class="fl b"><img src="img/c-perf.jpg" alt="Performance: revenue run rate $4.2 million, cash lasts until June 2028"></div>
+</div>
+</div></section>
+<div class="tick" aria-label="Examples of work GoodStream does automatically. Illustration."><div>
+<span><b>1,204</b> documents read overnight</span><span><b>38</b> drafts and duplicates set aside</span><span><b>3</b> differences found with your administrator</span><span>Q4 marks prepared for review</span><span><b>22</b> QSBS questionnaires sent</span><span><b>2</b> K-1s matched and filed</span><span>Board deck read, performance updated</span><span><b>5</b> missing documents requested</span>
+<span><b>1,204</b> documents read overnight</span><span><b>38</b> drafts and duplicates set aside</span><span><b>3</b> differences found with your administrator</span><span>Q4 marks prepared for review</span><span><b>22</b> QSBS questionnaires sent</span><span><b>2</b> K-1s matched and filed</span><span>Board deck read, performance updated</span><span><b>5</b> missing documents requested</span>
+</div></div>
+
+<style>
+.sec{padding:96px 0}.sec.alt{background:var(--bg2)}
+.sec h2{font-size:clamp(30px,3.8vw,48px);line-height:1.06;font-weight:800;max-width:20ch;letter-spacing:-.03em}
+.sec .sub{font-size:19px;color:var(--tx2);max-width:54ch;margin-top:14px}
+.ctr{text-align:center}.ctr h2,.ctr .sub{margin-inline:auto}
+.proof{padding:26px 0;font-size:15px;background:var(--bg)}
+.proof .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;justify-content:center;color:var(--tx2)}
+.proof b{color:var(--tx)}.lg{font-weight:800;letter-spacing:.02em;font-size:17px;color:var(--tx)}
+/* automation */
+.auto{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.feed{background:#1A1F2E;border-radius:var(--rad);padding:22px;color:#fff;box-shadow:var(--shadow);font-size:15px;min-height:372px}
+.feed h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8FA3C4;display:flex;justify-content:space-between;margin-bottom:12px}
+.feed h3 span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#00A971;margin-right:7px;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.25}}
+.ev{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:10px;background:#242B3D;margin-top:8px;animation:in .5s ease both}
+.ev time{font-family:var(--mono);font-size:12.5px;color:#8FA3C4;flex:none;padding-top:2px}.ev b{color:#B4D0FD}
+@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+.nos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.nos div{border:1.5px solid var(--ln);border-radius:12px;padding:14px;font-weight:700;background:var(--cardbg)}
+.nos small{display:block;font-weight:500;color:var(--tx2);font-size:13.5px;margin-top:3px}
+@media(max-width:900px){.auto{grid-template-columns:1fr}.nos{grid-template-columns:1fr}}
+</style>
+<section class="proof"><div class="wrap"><b>Techstars runs its portfolio on GoodStream.</b><span>Backed by</span><span class="lg">Techstars</span><span class="lg">Keen</span><span class="lg">MUUS</span></div></section>
+
+<section class="sec alt"><div class="wrap auto">
+<div>
+<p class="eyebrow">Automated</p>
+<h2>Connect once. It runs from there.</h2>
+<p class="sub">New documents arrive, GoodStream reads them, updates your portfolio record and does the next job. You review what needs you.</p>
+<div class="nos"><div>No data entry<small>Nothing is typed in.</small></div><div>No uploading one by one<small>It reads the whole pile.</small></div><div>No reporting forms for founders<small>Companies send what they already have.</small></div></div>
+</div>
+<div class="feed" aria-live="off"><h3><span>Ridgeline Capital, today</span>Illustration</h3><div id="feed"></div></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border:1.5px solid var(--ln);border-radius:var(--rad);overflow:hidden;background:var(--cardbg)}
+.steps div{padding:26px 22px;border-right:1.5px solid var(--ln)}.steps div:last-child{border:0;background:var(--acc);color:#fff}
+.steps b{font-family:var(--mono);font-size:13px;color:var(--acc)}.steps div:last-child b{color:#B4D0FD}
+.steps h3{font-size:21px;margin:8px 0 6px}.steps p{font-size:15px;color:var(--tx2)}.steps div:last-child p{color:#E6ECFE}
+.steps div:first-child{opacity:.6}
+.kick{font-size:22px;font-weight:800;margin-top:26px;letter-spacing:-.01em}
+@media(max-width:900px){.steps{grid-template-columns:1fr}.steps div{border-right:0;border-bottom:1.5px solid var(--ln)}}
+</style>
+<section class="sec"><div class="wrap ctr">
+<p class="eyebrow">How it works</p>
+<h2>Reading the document is step 1 of 4.</h2>
+<div class="steps" style="text-align:left">
+<div><b>01 READ</b><h3>Every document</h3><p>In every format, wherever it lives.</p></div>
+<div><b>02 UNDERSTAND</b><h3>What is final</h3><p>Signed or draft. Which amendment replaced which. Which company, round and fund.</p></div>
+<div><b>03 RECONCILE</b><h3>One portfolio record</h3><p>Checked against your administrator. People review what is flagged.</p></div>
+<div><b>04 RUN</b><h3>The work gets done</h3><p>Marks, QSBS, tax packets, compliance tests, LP reports.</p></div>
+</div>
+<p class="kick">Extraction tools stop at step 1. The work starts at step 2.</p>
+</div></section>
+
+<style>
+.show{background:#1A1F2E;color:#fff}.show .eyebrow{color:#5C9DFF}.show .sub{color:#C9D1DE}
+#v-mock[data-v="1"] .show{background:var(--bg2);color:var(--tx)}#v-mock[data-v="1"] .show .sub{color:var(--tx2)}#v-mock[data-v="1"] .show .eyebrow{color:var(--acc)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 26px}
+.tabs button{font:inherit;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;border:1.5px solid #3A4457;background:transparent;color:inherit;cursor:pointer;display:flex;gap:8px;align-items:center}
+#v-mock[data-v="1"] .tabs button{border-color:var(--ln)}
+.tabs button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tabs small{font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;background:#7C3AED;color:#fff}
+.tabs small.l{background:#00A971}
+.pane{display:grid;grid-template-columns:330px minmax(0,1fr);gap:36px;align-items:start}
+.pane h3{font-size:30px;line-height:1.1;letter-spacing:-.02em}.pane p{font-size:17px;margin-top:12px;opacity:.85}
+.pane ul{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:15.5px}
+.pane li::before{content:"";display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:9px;vertical-align:-3px;background:#00A971 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.6L13 6.6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px}
+@media(max-width:900px){.pane{grid-template-columns:1fr}}
+</style>
+<section class="sec show" id="platform"><div class="wrap">
+<p class="eyebrow">The platform</p>
+<h2>One portfolio record. The work that runs on it.</h2>
+<p class="sub">Your portfolio record is a knowledge graph of everything you hold: every position, term and right. Each module is a separate product that runs from it.</p>
+<div class="tabs" role="tablist" id="mtabs"></div>
+<div class="pane"><div id="ptext"></div><div class="shot"><div class="bar"><i></i><i></i><i></i><span>app.goodstream.com</span></div><img id="pimg" src="img/tax-clock.jpg" alt="" width="2720" height="1654"></div></div>
+<p class="note" style="margin-top:18px;opacity:.75">Real screens from the GoodStream 2.0 design, the QSBS prototype and the Tax prototype, with demo data. GoodStream prepares records for you and your advisers. It does not give tax, legal or accounting advice.</p>
+</div></section>
+
+<style>
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:44px}
+.bx{border-radius:var(--rad);padding:26px;background:var(--cardbg);border:1.5px solid var(--ln);display:flex;flex-direction:column;gap:8px}
+.bx{min-width:0}.bx h3{font-size:21px;letter-spacing:-.01em}.bx p{color:var(--tx2);font-size:15.5px}
+.bx.big{grid-column:span 4;background:#1A1F2E;color:#fff;border-color:#1A1F2E}.bx.big p{color:#C9D1DE}
+.bx.s2{grid-column:span 2}.bx.s3{grid-column:span 3}
+.lad{display:flex;align-items:flex-end;gap:14px;margin-top:14px;height:150px}
+.lad div{flex:1;border-radius:10px 10px 0 0;background:#2F5086;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;font-size:13px;color:#DCE6F7}
+.lad b{font-family:var(--mono);font-size:30px;color:#fff;line-height:1}
+.lad .a{height:63%}.lad .b{height:96%;background:#015AEB}.lad .c{height:100%;background:#00A971}
+.badge{display:flex;align-items:center;gap:12px}.badge i{flex:none;width:46px;height:46px;border-radius:12px;background:var(--tint);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--acc);font-size:13px}
+.prov{margin-top:6px;border-radius:12px;overflow:hidden;border:1px solid var(--ln)}.prov img{display:block;width:100%}
+@media(max-width:900px){.bento{grid-template-columns:1fr}.bx.big,.bx.s2,.bx.s3{grid-column:auto}}
+</style>
+<section class="sec"><div class="wrap">
+<div class="ctr"><p class="eyebrow">Trust</p>
+<h2>Automated. And checked.</h2>
+<p class="sub">How we check each number before you see it.</p></div>
+<div class="bento">
+<div class="bx big"><h3>Two models read each document, then a person decides.</h3><p>Our agents get to 96%. Our review team takes it the rest of the way.</p>
+<div class="lad"><div class="a"><b>63%</b>one model alone</div><div class="b"><b>96%</b>our pipeline</div><div class="c"><b style="font-size:19px;line-height:1.2">The rest of the way</b>a person reads every flagged value</div></div></div>
+<div class="bx s2"><h3>Every number has a receipt.</h3><p>Click any value. The source opens to the page it came from.</p><div class="prov"><img src="img/c-receipt.jpg" alt="Revenue run rate $4.2 million, from the Q2 board deck, page 6"></div></div>
+<div class="bx s2"><div class="badge"><i>SOC 2</i><h3>Independently examined</h3></div><p>SOC 2 Type 2 examination completed (Security criteria), unqualified opinion. Report under NDA.</p></div>
+<div class="bx s2"><div class="badge"><i>AI</i><h3>Never trained on</h3></div><p>LLMs will never train on your data.</p></div>
+<div class="bx s2"><div class="badge"><i>256</i><h3>Encrypted</h3></div><p>TLS 1.2 or higher in transit, AES-256 at rest. You can export everything at any time.</p></div>
+<div class="bx s3"><h3>Missing is shown as missing.</h3><p>If a term is not on file we say so, and tell you which document would settle it.</p></div>
+<div class="bx s3"><h3>Independent of your administrator.</h3><p>GoodStream is not your administrator, so it has no reason to agree with it.</p></div>
+</div>
+</div></section>
+
+<style>
+.fv{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.pts{display:flex;flex-direction:column;gap:14px;margin-top:24px}.pts h3{font-size:18px}.pts p{color:var(--tx2);font-size:15.5px}
+.chip{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:#7C3AED;color:#fff;letter-spacing:.02em}
+@media(max-width:900px){.fv{grid-template-columns:1fr}}
+</style>
+<section class="sec alt" id="founders"><div class="wrap fv">
+<div>
+<p class="eyebrow">For founders <span class="chip">Beta</span></p>
+<h2>Your company's record, in your hands.</h2>
+<p class="sub">Nothing new is shown to any investor unless you choose. And because your investor uses GoodStream, it's free for you.</p>
+<div class="pts">
+<div><h3>You control sharing.</h3><p>Choose which investors see your investment documents and performance. Change it whenever you want.</p></div>
+<div><h3>See what the signed documents say.</h3><p>Who owns what, what you raised, on what terms. If it differs from your cap table, you see it first, privately.</p></div>
+<div><h3>Your QSBS record.</h3><p>For you and your team, ready when a sale comes.</p></div>
+</div>
+<div class="cta"><span class="btn">Claim your company</span></div>
+</div>
+<div class="shot"><div class="bar"><i></i><i></i><i></i><span>app.goodstream.com</span></div><img src="img/fcap.jpg" alt="Founder View: capital raised, the founder's ownership and investors" width="2720" height="1700"></div>
+</div></section>
+
+<style>.who{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}.who div{border:1.5px solid var(--ln);border-radius:var(--rad);padding:20px;background:var(--cardbg);display:flex;flex-direction:column;min-height:170px}.who h3{font-size:18px;margin-bottom:6px}.who p{font-size:15px;color:var(--tx2)}.who h3{min-height:2.5em}.who span{display:block;margin-top:auto;padding-top:12px;font-weight:700;color:var(--acc);font-size:14.5px}
+@media(max-width:1000px){.who{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.who{grid-template-columns:1fr}}
+.faq{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}.faq div{border-radius:var(--rad);padding:24px;background:var(--cardbg);border:1.5px solid var(--ln)}.faq h3{font-size:18px;margin-bottom:8px}.faq p{color:var(--tx2);font-size:15.5px}@media(max-width:900px){.faq{grid-template-columns:1fr}}
+.fin{background:var(--acc);color:#fff;text-align:center}.fin h2{margin:0 auto;max-width:18ch}.fin .sub{color:#E6ECFE;margin-inline:auto}.fin .cta{justify-content:center}.fin .btn{background:#fff;color:var(--acc);border-color:#fff}.fin .btn.ghost{background:transparent;color:#fff}
+#v-mock[data-v="2"] .fin{background:#1A1F2E}#v-mock[data-v="2"] .fin .btn{background:var(--acc);border-color:var(--acc);color:#fff}#v-mock[data-v="2"] .fin .btn.ghost{background:transparent;border-color:#55617a}
+.foot{background:#1A1F2E;color:#C9D1DE;padding:34px 0;font-size:14px;border-top:1px solid #2c3447}.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between}</style>
+<section class="sec"><div class="wrap">
+<p class="eyebrow">Solutions</p>
+<h2>For investors, and the companies they back.</h2>
+<div class="who">
+<div><h3>Venture funds</h3><p>One record for finance, partners and platform.</p><span>See how</span></div>
+<div><h3>Family offices</h3><p>Direct deals and fund stakes in one record.</p><span>See how</span></div>
+<div><h3>Angels</h3><p>Every position and every K-1, without a back office.</p><span>See how</span></div>
+<div><h3>Founders</h3><p>Your company's record and QSBS, under your control.</p><span>See how</span></div>
+<div><h3>Accelerators and studios</h3><p>Every SAFE, note and share across every cohort.</p><span>See how</span></div>
+</div>
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+<p class="eyebrow">Common questions</p>
+<h2>Works with what you already run.</h2>
+<div class="faq">
+<div><h3>Is this document extraction?</h3><p>No. Extraction gives you a table of what one document says. GoodStream works out what is final, reconciles it, and does the work.</p></div>
+<div><h3>Does it replace my administrator or Carta?</h3><p>No. It is the independent portfolio record that checks both and does the work neither one does.</p></div>
+<div><h3>Can't we do this with Claude and a spreadsheet?</h3><p>For one document, sure. It will not stay right across ten years of amendments, prove itself to an auditor or keep itself current.</p></div>
+</div>
+</div></section>
+
+<section class="sec fin"><div class="wrap">
+<h2>See your own portfolio, reconciled.</h2>
+<p class="sub">Sign up and connect a folder, or have us walk you through it.</p>
+<div class="cta"><span class="btn">Sign up now</span><span class="btn ghost">Schedule demo</span></div>
+</div></section>
+<div class="foot"><div class="wrap"><span>GoodStream, Inc. 2026</span><span>SOC 2 Type 2 (Security criteria), report under NDA</span><span>LLMs will never train on your data</span><span>Trust, Subprocessors, Privacy, Terms</span></div></div>
+</main>
+
+<script>
+function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+var M=[
+ ['QSBS','Beta','img/tax-clock.jpg','Every QSBS date, on one timeline.','Each lot, the dates it passes three, four and five years, and which rules apply.',['Dates from your own closing documents','A QSBS record for every founder you backed','Letters per company when a sale is coming']],
+ ['QSBS questionnaire','Beta','img/qsbs.jpg','We send the QSBS questionnaire for you.','Your documents already settle part of the test. GoodStream sends the rest to your companies once a year.',['Sent to every company in about two minutes','Five short questions for each company','Nothing is sent until you press Send']],
+ ['Tax','Beta','img/tax.jpg','Your tax year, tracked for you.','What is ready, what is late and what your accountant still needs.',['A packet per fund, ready to hand over','QSBS clock, K-1 inbox and K-1 estimates','Jobs you start with one click']],
+ ['K-1 inbox','Beta','img/tax-k1.jpg','Every K-1, tracked as it arrives.','Which have arrived, which have not, and whether each carries the right name and tax ID.',['Sync a folder and new K-1s are picked up','Each box linked to its page','Sent on to your accountant']],
+ ['Scenarios','Live','img/scen.jpg','What every shareholder gets at any sale price.','Exit waterfalls from the real terms. Next-round and pro rata modeling in beta.',['Preferences and conversion as written','Save, share and export','Missing terms shown, never assumed']],
+ ['Performance','Live','img/perf.jpg','Each company, from the decks they already send.','Revenue, cash and runway read from board decks and updates.',['Nothing for founders to fill in','Every figure linked to its page','Against plan, over time']],
+ ['Governance','Live','img/gov.jpg','Every board seat, consent and veto.','The rights you hold in every company, with the clause behind each.',['Investor rights by company','Side letter and fund obligations','Asked in plain English with GoodBot']],
+ ['Capitalization','Live','img/cap.jpg','Who owns what, fully diluted.','Ownership worked out from the cap table, charter and financing documents.',['Checked against the signed documents','Follows the conventions people know','Every number clickable to its source']]
+];
+var mt=document.getElementById('mtabs'),pt=document.getElementById('ptext'),pi=document.getElementById('pimg');
+function tab(i){var m=M[i];pt.innerHTML='<h3>'+esc(m[3])+'</h3><p>'+esc(m[4])+'</p><ul>'+m[5].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';pi.src=m[2];pi.alt='GoodStream '+m[0]+' screen';
+ [].forEach.call(mt.children,function(b,j){b.setAttribute('aria-selected',j===i?'true':'false');});}
+mt.innerHTML=M.map(function(m,i){return '<button type="button" role="tab" data-i="'+i+'">'+esc(m[0])+'<small class="'+(m[1]==='Live'?'l':'')+'">'+m[1]+'</small></button>';}).join('');
+mt.addEventListener('click',function(e){var b=e.target.closest('button');if(b)tab(+b.dataset.i);});tab(0);
+var EV=[['2:14 AM','<b>214 documents</b> read from the Fund II closing folder'],['2:15 AM','<b>9 drafts</b> and 4 duplicates set aside'],['2:31 AM','Northwind Series A: <b>1 difference</b> found with your administrator'],['6:02 AM','Board deck from Brightfold Labs read. Performance updated'],['8:40 AM','A reviewer confirmed <b>3 flagged values</b>'],['9:05 AM','QSBS: Tern Payments reaches five years in <b>4 months</b>'],['9:30 AM','Q4 marks prepared. <b>3 need you</b>'],['10:12 AM','K-1 from Foundry Row Fund IV matched and filed'],['11:00 AM','<b>5 missing documents</b> requested from 3 companies']];
+var fd=document.getElementById('feed'),ei=0,still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function ev(){var e=EV[ei%EV.length];ei++;var d=document.createElement('div');d.className='ev';d.innerHTML='<time>'+e[0]+'</time><span>'+e[1]+'</span>';fd.insertBefore(d,fd.firstChild);while(fd.children.length>5)fd.removeChild(fd.lastChild);}
+for(var q=0;q<5;q++)ev(); if(!still)setInterval(ev,2200);
+</script>
+</body>
+</html>
