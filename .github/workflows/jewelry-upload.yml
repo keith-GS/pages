@@ -1,0 +1,111 @@
+name: Jewelry Upload Processor
+
+# Triggered by the Cloudflare Worker /jewelry-upload endpoint via repository_dispatch.
+# Drains the R2 batch, processes images, updates the catalog, pushes the live page.
+
+on:
+  repository_dispatch:
+    types: [jewelry-upload]
+  workflow_dispatch:
+    inputs:
+      batch_id:
+        description: 'Batch ID to process (manual test)'
+        required: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: jewelry-upload
+  cancel-in-progress: false
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      # Catalog, template and plain photos live in a PRIVATE repo. Never add them here.
+      - name: Checkout private source
+        uses: actions/checkout@v4
+        with:
+          repository: keith-GS/leena-jewelry-source
+          ssh-key: ${{ secrets.JEWELRY_SOURCE_KEY }}
+          path: _private
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install system deps (libheif for HEIC->JPEG)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libheif-examples imagemagick jq
+
+      - name: Install StatiCrypt
+        run: npm install -g staticrypt@3.5.4
+
+      - name: Install Python deps
+        run: pip install requests Pillow imagehash pillow_heif cryptography
+
+      - name: Determine batch_id
+        id: batch
+        run: |
+          if [ -n "${{ github.event.client_payload.batch_id }}" ]; then
+            echo "id=${{ github.event.client_payload.batch_id }}" >> $GITHUB_OUTPUT
+          elif [ -n "${{ github.event.inputs.batch_id }}" ]; then
+            echo "id=${{ github.event.inputs.batch_id }}" >> $GITHUB_OUTPUT
+          else
+            echo "No batch_id" && exit 1
+          fi
+
+      - name: Run jewelry pipeline
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          JEWELRY_SYNC_SECRET: ${{ secrets.JEWELRY_SYNC_SECRET }}
+          JEWELRY_COLLECTION_PASSWORD: ${{ secrets.JEWELRY_COLLECTION_PASSWORD }}
+          BATCH_ID: ${{ steps.batch.outputs.id }}
+          WORKER_BASE: https://goodstream-ops-webhooks.good-stream.workers.dev
+          REPO_PREFIX: _private
+        run: |
+          # details go to a private log; this repo's logs are public
+          python3 _private/scripts/process_batch.py > "_private/logs/$BATCH_ID.log" 2>&1 && echo "pipeline ok" || { echo "pipeline failed - see the private log"; touch _failed; }
+
+      - name: Save source to the private repo
+        run: |
+          cd _private
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --staged --quiet || { git commit -q -m "Batch ${{ steps.batch.outputs.id }}"; git push -q; }
+          test ! -f ../_failed
+
+      - name: Publish encrypted page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          grep -q staticryptEncryptedMsgUniqueVariableName leena-jewelry/index.html
+          git add leena-jewelry/index.html leena-jewelry/m
+          if git diff --staged --name-only | grep -vE '^leena-jewelry/(index\.html|m/[0-9a-f]{32}\.bin)$'; then echo "refusing: unexpected file"; exit 1; fi
+          if ! git diff --staged --quiet; then git commit -q -m "Update jewelry page"; git pull -q --rebase; git push -q; gh workflow run deploy-pages.yml; fi
+
+      - name: Mark batch complete in Worker
+        if: success()
+        run: |
+          curl -sS -X POST \
+            -H "Content-Type: application/json" \
+            -H "x-gs-jewelry-secret: ${{ secrets.JEWELRY_SYNC_SECRET }}" \
+            -d "{\"batch_id\":\"${{ steps.batch.outputs.id }}\",\"summary\":{\"batch_id\":\"${{ steps.batch.outputs.id }}\",\"status\":\"complete\",\"completed_at\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}}" \
+            "https://goodstream-ops-webhooks.good-stream.workers.dev/jewelry-batch-mark"
