@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QSBS Tracking for Venture Funds, Angels and Founders | GoodStream</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@500;600;700&display=swap">
+<style>
+:root{
+  --navy:#1A1F2E;--mid:#1D2530;--blue:#015AEB;--sky:#5C9DFF;--pale:#B4D0FD;--tint:#E6ECFE;--green:#00A971;
+  --ink:#1A1F2E;--ink2:#39435A;--on:#DCE4F3;--rule:#CBD5E8;--rule-d:#39435A;
+  --sans:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",Menlo,monospace;
+  --pad:clamp(24px,5vw,72px);--gap:clamp(84px,10vw,152px);--ease:cubic-bezier(.16,1,.3,1);color-scheme:light
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 18px/1.55 var(--sans);font-optical-sizing:auto;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+.in{max-width:1320px;margin:0 auto;padding-inline:var(--pad)}
+.band{padding-block:var(--gap)}
+h2{font-weight:700;font-size:clamp(37px,5vw,70px);line-height:1.02;letter-spacing:-.042em}
+.lede{font-size:clamp(18px,1.55vw,22px);line-height:1.5;color:var(--ink2);max-width:36em}
+.head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 72px;align-items:end}
+.head.wide{grid-template-columns:1fr;gap:26px}.head.wide .lede{max-width:40em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:9px;font-weight:650;font-size:17px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;border:1.5px solid var(--blue);background:var(--blue);color:#fff;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{background:#0A6BFF;border-color:#0A6BFF}
+.btn.line,.btn.line-o{background:transparent;border-color:#8092B4;color:#fff}.btn.line:hover,.btn.line-o:hover{background:#fff;border-color:#fff;color:var(--navy)}
+.btn.s{min-height:42px;padding:0 17px;font-size:15.5px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.more{display:inline-block;font-weight:650;color:var(--blue);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.more:hover{text-decoration-thickness:3px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.nav .in{display:flex;align-items:center;gap:34px;height:74px}
+.logo{display:flex;align-items:center;gap:5px;font-weight:800;font-size:22px;letter-spacing:-.035em;text-decoration:none;color:#fff}
+.logo svg{width:33px;height:33px}.logo b{font-weight:800;color:var(--sky)}
+.nav nav{display:flex;gap:26px;font-size:16px;font-weight:500}.nav nav a{text-decoration:none;color:var(--on)}.nav nav a:hover{color:#fff}
+.nav .cta{margin-left:auto;flex-wrap:nowrap;gap:10px}
+.menu{display:none}
+
+
+.screen{border-radius:14px;overflow:hidden;background:#fff}.screen img{width:100%}
+.nav nav a[aria-current]{color:#fff;text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:2px;text-underline-offset:8px}
+
+/* 1. hero: the reconciled line comes down the column gap and lights the record */
+.hero{--l:1.62fr;--r:1fr;--g:104px;background:var(--navy);color:#fff;overflow:hidden}
+.hero .in{position:relative}
+.hero .copy{display:grid;grid-template-columns:minmax(0,var(--l)) minmax(0,var(--r));column-gap:var(--g);align-items:end;padding-block:clamp(44px,4.6vw,72px) clamp(48px,4.4vw,68px);position:relative}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:650;letter-spacing:-.01em;color:var(--pale);margin-bottom:20px}
+.chip{background:#7C3AED;color:#fff;font-size:15px;font-weight:650;line-height:1;padding:6px 10px;border-radius:6px;letter-spacing:0}
+.hero h1{font-weight:700;font-size:clamp(41px,5.3vw,78px);line-height:1;letter-spacing:-.048em}
+.hero .lede{color:var(--on);font-size:clamp(18px,1.45vw,21px);margin-bottom:28px}
+.drop{position:absolute;top:0;bottom:0;width:2px;left:calc((100% - var(--g))*.6183 + var(--g)/2);background:linear-gradient(rgba(92,157,255,.25),#B4D0FD)}
+.drop::after{content:"";position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:#fff;opacity:0;animation:drop 2.2s .4s var(--ease) both}
+@keyframes drop{0%{top:0;opacity:0}12%{opacity:1}85%{opacity:1}100%{top:calc(100% - 8px);opacity:0}}
+.edge{height:3px;margin-inline:14px;background:linear-gradient(90deg,rgba(92,157,255,0),#B4D0FD 60%,rgba(92,157,255,0));animation:lit 1.2s 1.8s ease both}
+@keyframes lit{from{opacity:.25}to{opacity:1}}
+.hero .screen{border-radius:14px 14px 0 0;height:clamp(420px,45vw,650px)}
+
+/* 2. what comes in, what goes out */
+.io{background:var(--tint)}
+.io .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.95fr) minmax(0,1fr);gap:44px;align-items:center;padding-block:clamp(56px,6.2vw,92px)}
+.io h2{font-size:18px;font-weight:650;letter-spacing:-.01em;line-height:1.3;color:var(--ink2);margin-bottom:12px}.io .out h2{color:#0049C2}
+.io p{font-size:clamp(21px,1.9vw,27px);line-height:1.28;font-weight:650;letter-spacing:-.028em}
+.io svg{display:block;width:100%;height:auto;overflow:visible}.io .v{display:none}
+.io path{fill:none;stroke-linecap:round}.io .a{stroke:#7E9AC9;stroke-width:1.8}.io .b{stroke:var(--blue);stroke-width:9}.io .c{stroke:var(--blue);stroke-width:2.8}.io circle{fill:var(--green)}
+.js .io path{stroke-dasharray:1;stroke-dashoffset:1}.js .io circle{opacity:0}
+.js .io.go path{stroke-dashoffset:0;transition:stroke-dashoffset .9s var(--ease)}.js .io.go .b{transition-duration:.35s;transition-delay:.55s}.js .io.go .c{transition-delay:.8s}.js .io.go circle{opacity:1;transition:opacity .3s 1.35s}
+
+/* 3. points */
+.lead .fig{margin-top:clamp(36px,4vw,60px);background:#F3F6FE;border-radius:22px;padding:clamp(12px,2.6vw,36px)}
+.lead h2,.feat h2{font-size:clamp(35px,4.5vw,64px)}
+.feat{background:var(--navy);color:#fff}.feat .lede{color:var(--on)}
+.feat .screen{margin-top:clamp(36px,4vw,60px)}
+.note{font-size:16px;color:var(--ink2);margin-top:24px;max-width:64em}.feat .note{color:var(--on)}
+.pts{border-top:2px solid var(--navy)}
+.pts li{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px 72px;align-items:baseline;padding:clamp(24px,2.6vw,38px) 0;border-bottom:1px solid var(--rule)}
+.pts h2,.pts h3{font-size:clamp(28px,3.3vw,46px);line-height:1.08;font-weight:700;letter-spacing:-.042em}.pts p{color:var(--ink2);font-size:clamp(18px,1.4vw,20px)}
+.pts a,.faq p a{color:var(--blue);font-weight:600;text-underline-offset:4px;text-decoration-thickness:1.5px}.pts a:hover,.faq p a:hover{text-decoration-thickness:3px}
+/* points beside a screen that runs off the right edge */
+.beside{overflow-x:clip}
+.beside .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:stretch}
+.beside .pts li{grid-template-columns:1fr;gap:10px;padding:28px 0}.beside .pts h2{font-size:clamp(26px,2.45vw,35px)}
+.beside .fig{position:relative;margin-right:calc((100vw - min(100vw,1320px))/-2 - var(--pad));background:var(--tint);border-radius:22px 0 0 22px;padding:clamp(24px,3vw,44px) 0 clamp(24px,3vw,44px) clamp(24px,3vw,44px);display:flex}
+.beside .screen{border-radius:12px 0 0 12px;flex:1;position:relative;min-height:520px}
+.beside .screen img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:var(--fx,100%) 0}
+
+/* 4. related */
+.rel{border-block:1px solid var(--rule)}
+.rel .in{display:grid;grid-template-columns:auto 1fr;gap:12px 56px;align-items:baseline;padding-block:36px}
+.rel h2{font-size:18px;font-weight:450;letter-spacing:0;line-height:1.4;color:var(--ink2)}
+.rel ul{display:flex;flex-wrap:wrap;gap:8px 34px}
+.rel a{display:inline-block;padding:4px 0;font-size:20px;font-weight:650;letter-spacing:-.02em;color:var(--blue);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}.rel a:hover{text-decoration-thickness:3px}
+
+/* 5. trust, the shared section */
+.trust h2{font-size:clamp(37px,4.7vw,66px)}
+.proofs{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(40px,5vw,72px);margin-top:clamp(40px,4.6vw,68px);align-items:stretch}
+.proofs h3{font-size:clamp(24px,2.1vw,30px);line-height:1.12;font-weight:700;letter-spacing:-.035em}.proofs p{margin-top:10px;color:var(--ink2)}
+.rest{width:max-content;max-width:100%;margin:28px 0 0 auto;text-align:right;padding:0 14px 18px 0;border-right:3px solid var(--green)}
+.rest b{display:block;font-size:21px;letter-spacing:-.025em;color:#00744E;line-height:1.25}.rest span{font-size:17px;color:var(--ink2)}
+.bar{display:grid;grid-template-columns:63fr 33fr 4fr;height:64px}
+.bar i{transform-origin:0 50%}.bar i:nth-child(1){background:var(--navy);border-radius:8px 0 0 8px}.bar i:nth-child(2){background:var(--blue)}.bar i:nth-child(3){background:var(--green);border-radius:0 8px 8px 0}
+.go .bar i{animation:grow .6s var(--ease) both}.go .bar i:nth-child(2){animation-delay:.45s}.go .bar i:nth-child(3){animation-delay:.9s}
+@keyframes grow{from{transform:scaleX(0)}}
+.pct{display:grid;grid-template-columns:63fr 33fr 4fr;margin-top:14px;text-align:right}
+.pct b{display:block;font:700 clamp(48px,5.6vw,80px)/1 var(--mono);letter-spacing:-.08em;padding-right:.05em}.pct div+div b{color:var(--blue)}.pct span{font-size:17px;color:var(--ink2)}
+.rec{background:var(--tint);border-radius:22px;padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.rec img{border-radius:12px;width:100%}
+.facts{margin-top:clamp(44px,5vw,72px);border-top:1px solid var(--rule)}
+.facts li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:4px 72px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.facts h3{font-size:21px;font-weight:700;letter-spacing:-.025em;line-height:1.25}.facts p{color:var(--ink2)}
+.trust .more{margin-top:32px}
+
+/* questions */
+.faq{background:#F3F6FE}
+.faq .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:36px 72px;align-items:start}
+.faq h2{font-size:clamp(35px,4vw,56px)}
+.faq details{border-bottom:1px solid var(--rule)}.faq details:first-child{border-top:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:25px 0;font-size:clamp(20px,1.8vw,25px);font-weight:650;letter-spacing:-.025em;line-height:1.25}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:18px;height:18px;flex:none;background:linear-gradient(var(--blue),var(--blue)) center/18px 2.5px no-repeat,linear-gradient(var(--blue),var(--blue)) center/2.5px 18px no-repeat;transition:background-size .3s}
+.faq [open] summary::after{background-size:18px 2.5px,2.5px 0}
+.faq details p{padding:0 48px 30px 0;color:var(--ink2);font-size:19px}
+
+
+/* 6. close */
+.end{background:var(--navy);color:#fff;text-align:center}
+.end .in{padding-bottom:var(--gap)}
+.end .in::before{content:"";display:block;width:2px;height:clamp(72px,8vw,120px);margin:0 auto 36px;background:linear-gradient(rgba(92,157,255,0),#B4D0FD)}
+.end h2{font-size:clamp(40px,5.6vw,82px);letter-spacing:-.048em;line-height:1;max-width:10em;margin-inline:auto}
+.end .lede{color:var(--on);margin:22px auto 30px}.end .cta{justify-content:center}
+
+footer{background:var(--navy);color:var(--on);font-size:16px;border-top:1px solid var(--rule-d)}
+footer .in{padding-block:60px 40px}
+.ft{display:grid;grid-template-columns:1.5fr repeat(5,1fr);gap:40px 28px}
+.ft .logo{margin-bottom:16px}.ft .logo b{color:#fff}.ft p{max-width:17em}.ft p+p{margin-top:8px}
+.ft h3{font-size:16px;font-weight:700;color:#fff;margin-bottom:10px}.ft ul+h3{margin-top:26px}
+footer a{text-decoration:none}.ft li a{display:inline-block;padding:4px 0}footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.leg{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;border-top:1px solid var(--rule-d);margin-top:48px;padding-top:26px;font-size:15px}
+.leg p{max-width:50em}.leg ul{display:flex;gap:22px;flex-wrap:wrap}
+
+
+@media(max-width:1120px){
+  .nav nav{display:none}
+  .menu{display:block;position:relative}.nav .in{gap:12px}
+  .menu summary{list-style:none;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}.menu summary::-webkit-details-marker{display:none}
+  .menu svg{width:24px;height:24px;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+  .menu div{position:absolute;right:0;top:58px;width:250px;background:#fff;color:var(--ink);border-radius:12px;padding:10px;box-shadow:0 20px 50px rgba(10,14,24,.45)}
+  .menu a{display:block;padding:12px 14px;text-decoration:none;font-weight:600;border-radius:8px}.menu a:hover{background:var(--tint)}
+  .hero{--g:72px}.hero .cta .btn{flex:1 1 170px}
+  .io .in{gap:28px;grid-template-columns:minmax(0,1fr) minmax(170px,.7fr) minmax(0,1fr)}
+  .ft{grid-template-columns:repeat(3,1fr)}
+  .beside .in{grid-template-columns:1fr;gap:44px}.beside .pts li{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 40px}
+  .beside .fig{margin-right:calc(var(--pad)*-1)}.beside .screen{min-height:0;height:clamp(400px,56vw,560px)}
+}
+@media(max-width:920px){
+  body{font-size:17px}
+  .head,.faq .in,.proofs{grid-template-columns:minmax(0,1fr)}
+  .nav .in{height:66px}.nav .line{display:none}.logo{font-size:20px}.logo svg{width:29px;height:29px}.btn.s{padding:0 13px;font-size:15px}
+  .hero .copy{grid-template-columns:minmax(0,1fr);padding-block:40px 108px}
+  .hero .lede{margin:20px 0 26px;max-width:36em}
+  .hero .cta .btn{flex:0 1 190px;padding:0 14px}
+  .drop{top:auto;height:80px;left:50%}.edge{margin-inline:4px;background:linear-gradient(90deg,rgba(92,157,255,0),#B4D0FD 50%,rgba(92,157,255,0))}
+  .hero .screen{height:clamp(400px,54vw,480px);margin-inline:-8px}
+  .io .in{grid-template-columns:1fr;gap:24px;padding-block:56px}.io .h{display:none}.io .v{display:block;height:150px;width:auto}
+  .rel .in{grid-template-columns:1fr}
+  .faq details p{padding-right:0;font-size:18px}
+  .ft{grid-template-columns:1fr 1fr}.ft>:first-child{grid-column:1/-1}.ft li a{padding:6px 0}
+}
+@media(min-width:601px) and (max-width:920px){
+  .hero h1{font-size:54px}.lead h2,.feat h2,.trust h2,.faq h2{font-size:46px}.end h2{font-size:58px}
+  .io .in{grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:26px}.io .h{display:block}.io .v{display:none}
+  .rec{flex-direction:row;align-items:center;gap:40px}.rec>div{flex:1}.rec img{width:46%}
+}
+@media(max-width:600px){
+  .hero .cta .btn,.end .cta .btn{flex:1 1 150px;padding:0 12px}
+  .hero .screen{height:430px}.hero .screen img{height:var(--mh,470px);max-width:none;object-fit:cover;object-position:var(--mx,0) var(--my,0)}
+  .crop{height:var(--mh,270px)}.crop img{height:100%;object-fit:cover;object-position:var(--mx,0) 0}
+  .lead .fig{margin-inline:-8px;padding:0;background:none}.lead .screen{border-radius:12px;box-shadow:inset 0 0 0 1px var(--rule);border:1px solid var(--rule)}.feat .screen{margin-inline:-8px;border-radius:12px}
+  .pts li,.beside .pts li,.facts li{grid-template-columns:1fr}
+  .beside .screen{height:430px}.beside .screen img{object-position:11% 0}.beside .fig{border-radius:16px 0 0 16px;margin-left:-8px}
+  .rel ul{display:block}.rel li{border-bottom:1px solid var(--rule)}.rel li:last-child{border:0}.rel a{display:block;padding:12px 0;font-size:19px}
+  .rest{margin-top:24px}
+}
+@media(max-width:380px){.nav .logo span{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="logo" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 50) scale(1.12) translate(-44.5 -56.5)" fill="none" stroke-width="15" stroke-linecap="round"><circle cx="45" cy="42" r="20" stroke="#fff"/><path d="M65 61 C65 83 57 90 45 90 C34 90 26 83 24.5 72" stroke="#5C9DFF"/><path d="M65 23 V62" stroke="#fff"/><circle cx="45" cy="42" r="6" fill="#5C9DFF" stroke="none"/></g></svg><span>Good<b>Stream</b></span></a>
+  <nav aria-label="Main"><a href="#" aria-current="true">Platform</a><a href="#">Solutions</a><a href="#">Pricing</a><a href="#">Trust</a><a href="#">Insights</a><a href="#">Company</a></nav>
+  <div class="cta"><a class="btn s line" href="#">Schedule demo</a><a class="btn s" href="#">Sign up / Log in</a></div>
+  <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><div><a href="#">Platform</a><a href="#">Solutions</a><a href="#">Pricing</a><a href="#">Trust</a><a href="#">Insights</a><a href="#">Company</a><a href="#">Schedule demo</a></div></details>
+</div></header>
+<main>
+<section class="hero"><div class="in">
+  <div class="copy"><i class="drop" aria-hidden="true"></i>
+    <div><p class="eyebrow">QSBS. <span class="chip">Beta</span></p><h1>Every QSBS date in your portfolio, before you sell.</h1></div>
+    <div><p class="lede">The holding-period dates for every lot, the representations behind them, and a yearly questionnaire sent to your companies for you.</p><div class="cta"><a class="btn" href="https://app.goodstream.com/">Sign up / Log in</a><a class="btn line-o" href="/demo">Schedule demo</a></div></div>
+  </div>
+  <div class="edge" aria-hidden="true"></div>
+  <div class="screen" style="--mh:560px;--mx:30.5%"><img src="img/qsbs-clock.jpg" width="2200" height="1338" alt="GoodStream QSBS Clock screen"></div>
+</div></section><section class="io" data-go><div class="in">
+  <div><h2>What comes in</h2><p>Purchase agreements, cap tables, company financials and yearly questionnaire answers.</p></div>
+  <svg class="h" viewBox="0 0 400 220" aria-hidden="true"><path class="a" pathLength="1" d="M0 14C110 14 120 110 196 110"/><path class="a" pathLength="1" d="M0 46C110 46 120 110 196 110"/><path class="a" pathLength="1" d="M0 78C110 78 120 110 196 110"/><path class="a" pathLength="1" d="M0 110C110 110 120 110 196 110"/><path class="a" pathLength="1" d="M0 142C110 142 120 110 196 110"/><path class="a" pathLength="1" d="M0 174C110 174 120 110 196 110"/><path class="a" pathLength="1" d="M0 206C110 206 120 110 196 110"/><path class="b" pathLength="1" d="M200 110H250"/><path class="c" pathLength="1" d="M254 110C320 110 320 40 388 40"/><circle cx="390" cy="40" r="8"/><path class="c" pathLength="1" d="M254 110C320 110 320 110 388 110"/><circle cx="390" cy="110" r="8"/><path class="c" pathLength="1" d="M254 110C320 110 320 180 388 180"/><circle cx="390" cy="180" r="8"/></svg><svg class="v" viewBox="0 0 136 150" aria-hidden="true"><path class="a" pathLength="1" d="M8 0C8 44 68 36 68 66"/><path class="a" pathLength="1" d="M28 0C28 44 68 36 68 66"/><path class="a" pathLength="1" d="M48 0C48 44 68 36 68 66"/><path class="a" pathLength="1" d="M68 0C68 44 68 36 68 66"/><path class="a" pathLength="1" d="M88 0C88 44 68 36 68 66"/><path class="a" pathLength="1" d="M108 0C108 44 68 36 68 66"/><path class="a" pathLength="1" d="M128 0C128 44 68 36 68 66"/><path class="b" pathLength="1" style="stroke-width:6" d="M68 68V84"/><path class="c" pathLength="1" style="stroke-width:2.2" d="M68 86C68 116 20 108 20 142"/><circle cx="20" cy="144" r="5.500"/><path class="c" pathLength="1" style="stroke-width:2.2" d="M68 86C68 116 68 108 68 142"/><circle cx="68" cy="144" r="5.500"/><path class="c" pathLength="1" style="stroke-width:2.2" d="M68 86C68 116 116 108 116 142"/><circle cx="116" cy="144" r="5.500"/></svg>
+  <div class="out"><h2>What goes out</h2><p>A holding-period schedule by lot, the evidence on file, and letters per company when a sale is coming.</p></div>
+</div></section><section class="band lead"><div class="in">
+  <div class="head"><h2>Know the date each holding qualifies</h2><p class="lede">Five-year dates for every lot, with the three and four-year dates for stock issued after July&nbsp;4,&nbsp;2025.</p></div>
+  <div class="fig"><div class="screen crop" style="--mh:234px;--mx:100%"><img src="img/qsbs-timeline.jpg" width="2088" height="600" loading="lazy" alt="Timeline of QSBS lots, with the dates each passes three, four and five years"></div></div>
+</div></section>
+<section class="band feat"><div class="in">
+  <div class="head"><h2>We ask your companies every year</h2><p class="lede">The annual QSBS questionnaire is ready for every portfolio company. Nothing is sent until you press Send.</p></div>
+  <div class="screen crop" style="--mh:300px;--mx:0"><img src="img/qsbs-questionnaire.jpg" width="2220" height="745" loading="lazy" alt="GoodStream QSBS screen, with the button that sends the annual QSBS questionnaire"></div>
+  <p class="note">Screens show demo data.</p>
+</div></section>
+<section class="band"><div class="in">
+  <ul class="pts">
+    <li><h2>A record for your founders</h2><p>Every founder you backed can claim their own QSBS record.</p></li>
+    <li><h2>For your accountant</h2><p>The dates, the representations and the questionnaire answers, organized for review.</p></li>
+  </ul>
+  <p class="note">GoodStream prepares records for you and your advisers. It does not give tax or legal advice.</p>
+</div></section><section class="rel"><div class="in"><h2>Related</h2><ul><li><a href="/platform/valuations">Valuations</a></li><li><a href="/platform/tax">Tax and accounting prep</a></li><li><a href="/platform/fund-intelligence">Fund Intelligence</a></li><li><a href="/platform/scenarios">Scenarios</a></li><li><a href="/platform/compliance">Compliance</a></li><li><a href="/platform/collection">Collection and monitoring</a></li><li><a href="/platform/crm">Auto-populating CRM</a></li></ul></div></section><section class="band trust"><div class="in">
+  <div class="head"><h2>Automated. <br>And verified.</h2><p class="lede">How we check each number before you see it.</p></div>
+  <div class="proofs">
+    <div data-go><h3>Two models read each document, then a person decides.</h3><p>Our agents get to 96%. Our review team takes it the rest of the way.</p>
+      <div class="rest"><b>The rest of the way</b><span>a person reads every flagged value</span></div>
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="pct"><div><b>63%</b><span>one model alone</span></div><div><b>96%</b><span>our pipeline</span></div></div></div>
+    <div class="rec"><div><h3>Every number has a receipt.</h3><p>Click any value. The source opens to the page it came from.</p></div><img src="img/receipt-tight.jpg" width="724" height="344" loading="lazy" alt="Revenue run rate $4.2 million, from the Q2 board deck, page 6"></div>
+  </div>
+  <ul class="facts">
+    <li><h3>Independently examined</h3><p>SOC 2 Type 2 examination completed (Security criteria), unqualified opinion. Report under NDA.</p></li>
+    <li><h3>Never trained on</h3><p>LLMs will never train on your data.</p></li>
+    <li><h3>Encrypted</h3><p>TLS 1.2 or higher in transit, AES-256 at rest. You can export everything at any time.</p></li>
+    <li><h3>Missing is shown as missing.</h3><p>If a term is not on file we say so, and tell you which document would settle it.</p></li>
+    <li><h3>Independent of your administrator.</h3><p>GoodStream is not your administrator, so it has no reason to agree with it.</p></li>
+  </ul>
+  <a class="more" href="/trust">How we check and protect your data</a>
+</div></section><section class="end"><div class="in">
+  <h2>See your own portfolio, reconciled.</h2>
+  <p class="lede">Sign up and connect a folder, or have us walk you through it.</p>
+  <div class="cta"><a class="btn" href="https://app.goodstream.com/">Sign up / Log in</a><a class="btn line-o" href="/demo">Schedule demo</a></div>
+</div></section>
+</main>
+<footer><div class="in">
+  <div class="ft">
+    <div><a class="logo" href="#"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(50 50) scale(1.12) translate(-44.5 -56.5)" fill="none" stroke-width="15" stroke-linecap="round"><circle cx="45" cy="42" r="20" stroke="#fff"/><path d="M65 61 C65 83 57 90 45 90 C34 90 26 83 24.5 72" stroke="#5C9DFF"/><path d="M65 23 V62" stroke="#fff"/><circle cx="45" cy="42" r="6" fill="#5C9DFF" stroke="none"/></g></svg><span>Good<b>Stream</b></span></a><p>Know every position, every day.</p><p>The automated operating system for private capital.</p></div>
+    <div><h3>Platform</h3><ul><li><a href="#">Platform overview</a></li><li><a href="#">How it works</a></li></ul><h3>Modules</h3><ul><li><a href="#">QSBS</a></li><li><a href="#">Valuations</a></li><li><a href="#">Tax and accounting prep</a></li><li><a href="#">Fund Intelligence</a></li><li><a href="#">Scenarios</a></li><li><a href="#">Compliance</a></li><li><a href="#">Collection and monitoring</a></li><li><a href="#">Auto-populating CRM</a></li></ul></div>
+    <div><h3>Portfolio record</h3><ul><li><a href="#">Portfolio record</a></li><li><a href="#">Reconciliation</a></li><li><a href="#">Governance and rights</a></li><li><a href="#">Exit scenarios</a></li><li><a href="#">LP reporting</a></li><li><a href="#">Ask GoodBot</a></li><li><a href="#">Investor Network</a></li><li><a href="#">Your own AI, on our record</a></li></ul></div>
+    <div><h3>Solutions</h3><ul><li><a href="#">Venture funds</a></li><li><a href="#">Family offices</a></li><li><a href="#">Angels</a></li><li><a href="#">Founders</a></li><li><a href="#">Accelerators and studios</a></li></ul></div>
+    <div><h3>Company</h3><ul><li><a href="#">About</a></li><li><a href="#">Our Story</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">Fine Print on X</a></li><li><a href="#">Fine Print on Bluesky</a></li></ul></div>
+    <div><h3>Resources</h3><ul><li><a href="#">Trust</a></li><li><a href="#">Pricing</a></li><li><a href="#">Insights</a></li><li><a href="#">Fine Print</a></li><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li></ul></div>
+  </div>
+  <div class="leg"><p>GoodStream, Inc. 2026. SOC 2 Type 2 examination completed (Security criteria), report under NDA. LLMs will never train on your data.</p><ul><li><a href="#">Trust</a></li><li><a href="#">Subprocessors</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+</div></footer>
+<script>
+(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;d.classList.add('js');
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('go');o.unobserve(e.target)}})},{threshold:.35});
+document.querySelectorAll('[data-go]').forEach(function(x){o.observe(x)})})();
+</script>
+</body>
+</html>
